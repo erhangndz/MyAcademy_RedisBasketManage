@@ -1,6 +1,14 @@
+using RedisBasketApp.Web.Extensions;
+using RedisBasketApp.Web.Settings;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+
+
+builder.Services.AddServices(builder.Configuration);
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
