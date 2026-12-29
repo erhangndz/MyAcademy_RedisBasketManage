@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RedisBasketApp.Web.Context;
 using RedisBasketApp.Web.Entities;
+using RedisBasketApp.Web.Services.Products;
 using RedisBasketApp.Web.Settings;
 
 namespace RedisBasketApp.Web.Extensions
@@ -8,7 +9,7 @@ namespace RedisBasketApp.Web.Extensions
     public static class ServiceRegistrations
     {
 
-        public static void AddServices(this IServiceCollection services,IConfiguration configuration)
+        public static void AddServices(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddDbContext<AppDbContext>(options =>
             {
@@ -18,7 +19,7 @@ namespace RedisBasketApp.Web.Extensions
 
             services.AddIdentity<AppUser, AppRole>(config =>
             {
-                config.User.RequireUniqueEmail= true;
+                config.User.RequireUniqueEmail = true;
             }).AddEntityFrameworkStores<AppDbContext>();
 
             services.Configure<RedisSettings>(configuration.GetSection(nameof(RedisSettings)));
@@ -31,6 +32,8 @@ namespace RedisBasketApp.Web.Extensions
                 redis.Connect();
                 return redis;
             });
+
+            services.AddScoped<IProductService, ProductService>();
 
 
         }
